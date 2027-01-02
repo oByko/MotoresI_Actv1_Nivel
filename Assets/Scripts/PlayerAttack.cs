@@ -29,6 +29,17 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
+    public int CurrentDamage => attackDamage;
+
+    public void SetAttackDamage(int newDamage)
+    {
+        if (newDamage > attackDamage)
+        {
+            attackDamage = newDamage;
+            Debug.Log($"Daño de ataque mejorado a: {attackDamage}");
+        }
+    }
+
     private void Update()
     {
         if (cooldownTimer > 0f)

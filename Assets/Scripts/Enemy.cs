@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 [RequireComponent(typeof(CharacterController))]
 public class Enemy : MonoBehaviour
@@ -39,6 +40,8 @@ public class Enemy : MonoBehaviour
     private bool movingToEnd = true;
     private bool isChasing = false;
     public static readonly List<Enemy> ActiveEnemies = new List<Enemy>();
+    public static event Action<Enemy> OnEnemyDefeated;
+    private bool isDead = false;
     public bool IsChasing => isChasing;
     private float verticalVelocity;
     private float stuckTimer;
@@ -335,10 +338,14 @@ public class Enemy : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
+        if (isDead) return;
+
         currentHealth -= amount;
 
         if (currentHealth <= 0)
         {
+            isDead = true;
+            OnEnemyDefeated?.Invoke(this);
             Destroy(gameObject);
             return;
         }
